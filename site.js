@@ -87,6 +87,41 @@ serviceMenus.forEach((item) => {
   });
 });
 
+const sectorSearch = document.getElementById("sector-search-input");
+if (sectorSearch) {
+  const searchControls = sectorSearch.closest(".sector-search");
+  const searchStatus = document.getElementById("sector-search-status");
+  const emptyMessage = document.getElementById("sector-search-empty");
+  const clearSearch = searchControls.querySelector("[data-clear-sector-search]");
+  const searchWords = (value) => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim().split(/ +/).filter(Boolean);
+  const sectors = [...document.getElementById("sector-search-list").children].map((item) => ({
+    item,
+    words: searchWords(`${item.querySelector("h3").textContent} ${item.querySelector("p").textContent} ${item.dataset.searchAliases ?? ""}`)
+  }));
+  const updateSectors = () => {
+    const terms = searchWords(sectorSearch.value);
+    let count = 0;
+    for (const sector of sectors) {
+      const matches = terms.every((term) => sector.words.some((word) => word.startsWith(term)));
+      sector.item.hidden = !matches;
+      if (matches) count++;
+    }
+    clearSearch.disabled = sectorSearch.value === "";
+    emptyMessage.hidden = count !== 0;
+    searchStatus.textContent = terms.length
+      ? count === 0 ? "No industries found." : `${count} ${count === 1 ? "industry" : "industries"} found.`
+      : `Showing all ${sectors.length} industries.`;
+  };
+  sectorSearch.addEventListener("input", updateSectors);
+  clearSearch.addEventListener("click", () => {
+    sectorSearch.value = "";
+    updateSectors();
+    sectorSearch.focus();
+  });
+  searchControls.hidden = false;
+  updateSectors();
+}
+
 const calculator = document.getElementById("vat-form");
 const amount = document.getElementById("amount");
 const rate = document.getElementById("rate");
@@ -118,6 +153,8 @@ if (enquiry) {
   const auditSector = document.getElementById("audit-sector");
   const message = document.getElementById("message");
   const whatsapp = document.getElementById("contact-whatsapp");
+  const email = document.querySelector('#contact-email a[href^="mailto:"]');
+  const deadline = document.getElementById("enquiry-deadline");
   const syncAuditDetails = () => {
     const isAudit = service.value === "audit";
     auditDetails.hidden = !isAudit;
@@ -141,7 +178,17 @@ if (enquiry) {
     const draft = ["Hello Clariworth,"];
     if (service.value) draft.push("Service: " + service.selectedOptions[0].textContent);
     if (!auditSector.disabled && auditSector.value) draft.push("Organisation: " + auditSector.selectedOptions[0].textContent);
+    if (deadline?.valueAsDate) {
+      const formatted = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(deadline.valueAsDate);
+      draft.push("Deadline: " + formatted);
+    }
     draft.push("", note);
+    if (event.submitter?.value === "email" && email) {
+      const subject = service.value ? "ClariWorth enquiry: " + service.selectedOptions[0].textContent : "Enquiry for ClariWorth";
+      const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(draft.join("\r\n"))}`;
+      location.assign(`${email.href}?${query}`);
+      return;
+    }
     const target = new URL(whatsapp.href);
     target.searchParams.set("text", draft.join("\n"));
     location.assign(target.href);

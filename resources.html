@@ -7,9 +7,9 @@
   <meta name="description" content="Practical accountancy and audit preparation updates for Manchester and Stockport businesses, with a free audit readiness checklist and official UK links.">
   <title>Accounting &amp; Audit Resources in Manchester | ClariWorth</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="clariworth.css?v=14">
+  <link rel="stylesheet" href="clariworth.css?v=15">
   <script src="site.js?v=9" defer></script>
-  <script src="audit-checklist.js" defer></script>
+  <script src="audit-checklist.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -46,20 +46,34 @@
     </section>
     <section class="section pale" id="audit-checklist" aria-labelledby="checklist-title">
       <div class="wrap resource-tool">
-        <div><p class="eyebrow"><i></i> FREE TOOL</p><h2 id="checklist-title">Audit readiness checklist.</h2><p>Tick the records you’ve gathered, then download your list to see what’s left to prepare. No email address or document uploads needed.</p><p class="fine">Use this as a starting point alongside your auditor’s request list. It doesn’t assess whether you need an audit.</p><a class="text-link" href="audit.html">Explore our audit preparation service <span aria-hidden="true">↗</span></a></div>
+        <div class="audit-tool-intro"><p class="eyebrow"><i></i> FREE TOOL</p><h2 id="checklist-title">Build your audit checklist.</h2><p>Choose your sector, add your year end if you know it, and tick the records you have to hand. Download a list that puts outstanding priorities first.</p><p class="fine">Your choices stay in this browser session. No email or document upload is needed. Use the checklist alongside your auditor’s requests; it does not assess whether you need an audit.</p><a class="text-link" href="audit.html">Explore our audit preparation service <span aria-hidden="true">↗</span></a></div>
         <form class="resource-checklist" id="audit-checklist-form">
-          <fieldset>
-            <legend>What have you already gathered?</legend>
-            <label><input type="checkbox"> Year-end trial balance and general ledger</label>
-            <label><input type="checkbox"> Bank statements and reconciliations</label>
+          <div class="audit-checklist-setup" hidden>
+            <div class="audit-field"><label for="checklist-sector">Sector</label><select id="checklist-sector">
+              <option value="general">General business</option>
+              <option value="charity">Charities and not-for-profits</option>
+              <option value="education">Education and academies</option>
+              <option value="manufacturing">Manufacturing and stockholding</option>
+              <option value="property">Property and construction</option>
+              <option value="technology">Technology and software</option>
+              <option value="ecommerce">E-commerce and online retail</option>
+            </select></div>
+            <div class="audit-field"><label for="checklist-year-end">Financial year end (optional)</label><input type="date" id="checklist-year-end"></div>
+          </div>
+          <fieldset class="audit-checklist-group">
+            <legend>Core records</legend>
+            <label><input type="checkbox" data-priority> Year-end trial balance and general ledger</label>
+            <label><input type="checkbox" data-priority> Bank statements and reconciliations</label>
             <label><input type="checkbox"> Aged debtor and creditor reports</label>
             <label><input type="checkbox"> Fixed asset register and supporting invoices</label>
-            <label><input type="checkbox"> Inventory records or stocktake evidence, if applicable</label>
             <label><input type="checkbox"> Key contracts, loan agreements and board minutes</label>
+          </fieldset>
+          <fieldset class="audit-checklist-group" id="audit-sector-records" hidden>
+            <legend>Sector records</legend>
           </fieldset>
           <div class="resource-tool-actions" hidden>
             <p id="audit-checklist-status" role="status"></p>
-            <button class="button primary" type="submit">Download checklist</button>
+            <button class="button primary" type="submit">Download checklist (.txt)</button>
           </div>
           <noscript><p>You can read and print the list from your browser.</p></noscript>
         </form>

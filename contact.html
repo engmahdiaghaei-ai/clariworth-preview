@@ -7,8 +7,8 @@
   <meta name="description" content="Contact Clariworth for accountancy, tax and audit enquiries. Find WhatsApp contact details and the registered office in Hazel Grove, Stockport.">
   <title>Contact Clariworth | Clariworth</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="clariworth.css?v=14">
-  <script src="site.js?v=9" defer></script>
+  <link rel="stylesheet" href="clariworth.css?v=17">
+  <script src="site.js?v=11" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -45,15 +45,19 @@
           <p><strong>Registered office</strong><br>107a London Road, Hazel Grove, Stockport, SK7 4HH</p>
         </div>
         <form id="enquiry" class="enquiry" aria-labelledby="enquiry-title" aria-describedby="enquiry-note" hidden>
-          <h3 id="enquiry-title">Prepare a WhatsApp message</h3>
+          <h3 id="enquiry-title">Prepare your enquiry</h3>
           <label>What would you like help with?<select id="service"><option value="">Choose a service (optional)</option><option value="accounts">Accounts &amp; bookkeeping</option><option value="tax">Tax &amp; VAT</option><option value="audit">Audit preparation</option><option value="payroll">Payroll</option><option value="advisory">Business advisory</option><option value="cloud">Cloud accounting</option></select></label>
           <div id="audit-enquiry-details" hidden>
             <label>Organisation type<select id="audit-sector" disabled><option value="">Choose a sector (optional)</option><option value="company">Company or group</option><option value="charity">Charity or not-for-profit</option><option value="education">Education or academy trust</option><option value="construction">Property or construction</option><option value="manufacturing">Manufacturing or distribution</option><option value="technology">Technology or software</option><option value="retail">Retail or hospitality</option><option value="professional">Professional services</option><option value="housing">Housing or regulated organisation</option><option value="other">Other</option></select></label>
             <p class="fine">If known, include your year end, reporting deadline and who needs the report. Leave financial records for a secure handover.</p>
           </div>
+          <label>When do you need help by? (optional)<input id="enquiry-deadline" type="date"></label>
           <label>A little about your enquiry<textarea id="message" rows="3" maxlength="500" required></textarea></label>
-          <p id="enquiry-note" class="fine">Keep it brief and leave tax references, bank details and documents out. The next step opens a draft in WhatsApp for you to review and send.</p>
-          <button class="button primary" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
+          <p id="enquiry-note" class="fine">Keep it brief and leave tax references, bank details and documents out. You’ll review and send the draft in WhatsApp.</p>
+          <div class="enquiry-actions">
+            <button class="button primary" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
+            <button class="button enquiry-email-button" type="submit" value="email" hidden disabled>Open email draft <span aria-hidden="true">↗</span></button>
+          </div>
         </form>
       </div>
     </section>
@@ -70,7 +74,7 @@
           <p class="eyebrow"><i></i> FROM STOCKPORT, FOR GREATER MANCHESTER</p>
           <h3>A useful first conversation</h3>
           <p>Whether you’re in Stockport, Manchester or elsewhere in Greater Manchester, start with what’s changed: a new site, a reporting request or a deadline you’re unsure about.</p>
-          <a class="text-link" href="contact.html#contact">See how to get in touch ↗</a>
+          <a class="text-link" href="audit-sectors.html#who-we-help">Find guidance for your industry ↗</a>
         </aside>
       </div>
     </section>
