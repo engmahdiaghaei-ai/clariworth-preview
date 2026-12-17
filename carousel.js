@@ -5,7 +5,6 @@ if (showcase) {
   const slides = [...showcase.querySelectorAll("[data-slide]")];
   const dots = [...showcase.querySelectorAll("[data-to]")];
   const slideStatus = showcase.querySelector("[data-slide-status]");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const displayTime = 6000;
   const transitionTime = 1050;
   let currentSlide = 0;
@@ -17,7 +16,7 @@ if (showcase) {
   function scheduleSlide() {
     clearTimeout(timer);
     const readingSlide = showcase.querySelector(".showcase-copy :focus-visible");
-    if (!document.hidden && !reducedMotion.matches && !readingSlide) {
+    if (!document.hidden && !readingSlide) {
       timer = setTimeout(() => showSlide(currentSlide + 1), displayTime);
     }
   }
@@ -44,13 +43,9 @@ if (showcase) {
       incoming.hidden = false;
       incoming.inert = false;
       incoming.classList.add("is-active");
-      if (reducedMotion.matches) {
-        settleSlides();
-      } else {
-        outgoing.classList.add("is-leaving");
-        incoming.classList.add("is-entering");
-        transitionTimer = setTimeout(settleSlides, transitionTime);
-      }
+      outgoing.classList.add("is-leaving");
+      incoming.classList.add("is-entering");
+      transitionTimer = setTimeout(settleSlides, transitionTime);
       dots[currentSlide].setAttribute("aria-current", "true");
       if (announce) slideStatus.textContent = `Slide ${currentSlide + 1} of ${slides.length}: ${dots[currentSlide].getAttribute("aria-label")}`;
     }
@@ -61,12 +56,6 @@ if (showcase) {
   showcase.addEventListener("focusin", scheduleSlide);
   showcase.addEventListener("focusout", () => setTimeout(scheduleSlide, 0));
   document.addEventListener("visibilitychange", scheduleSlide);
-  reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches) {
-      settleSlides();
-    }
-    scheduleSlide();
-  });
   for (const control of showcase.querySelectorAll("[data-step]")) {
     control.addEventListener("click", () => {
       showSlide(currentSlide + Number(control.dataset.step), true);
@@ -78,9 +67,7 @@ if (showcase) {
     });
   }
   settleSlides();
-  if (!reducedMotion.matches) {
-    slides[0].classList.add("is-entering");
-    transitionTimer = setTimeout(settleSlides, transitionTime);
-  }
+  slides[0].classList.add("is-entering");
+  transitionTimer = setTimeout(settleSlides, transitionTime);
   scheduleSlide();
 }

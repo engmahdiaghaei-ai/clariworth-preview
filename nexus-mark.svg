@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Nexus symbol</title>
+  <desc id="desc">Rounded Nexus symbol combining data bars and a connected trend line.</desc>
+  <rect width="512" height="512" rx="124" fill="#102A2C"/>
+  <path d="M122 364C167 364 190 297 228 241C264 188 297 149 335 149C379 149 386 215 390 264C394 319 407 364 452 364" fill="none" stroke="#7FE0C3" stroke-width="21" stroke-linecap="round" opacity=".72"/>
+  <rect x="117" y="260" width="60" height="158" rx="30" fill="#C9F45B"/>
+  <rect x="226" y="153" width="60" height="265" rx="30" fill="#C9F45B"/>
+  <rect x="335" y="209" width="60" height="209" rx="30" fill="#C9F45B"/>
+  <circle cx="147" cy="241" r="15" fill="#FF765F"/>
+  <circle cx="256" cy="134" r="15" fill="#FF765F"/>
+  <circle cx="365" cy="190" r="15" fill="#FF765F"/>
+</svg>
