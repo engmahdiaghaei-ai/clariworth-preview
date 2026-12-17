@@ -390,6 +390,40 @@ footer {border-top:1px solid var(--line);background:#fff}
 .industry-card-copy h3 {font-size:clamp(1.3rem,2vw,1.7rem);margin-bottom:.3rem}
 .industry-card-copy p {margin:0;color:var(--copy);font-size:.94rem}
 .industry-card-arrow {position:absolute;right:1.05rem;bottom:1rem;color:#805b22}
+#sectors .industry-card-icon {z-index:1;outline:1px solid #d2a567;outline-offset:3px;transition:transform .3s ease,background-color .3s ease}
+#sectors .industry-card:is(:hover,:focus-visible) .industry-card-icon {transform:translateY(-4px);background:#17515a}
+.home-credential {background:#f5efe1;border-block:1px solid #ded4bd}
+.home-credential-inner {display:flex;align-items:center;gap:clamp(1rem,2.5vw,2rem);padding-block:1.05rem}
+.home-credential img {flex:none;width:64px;height:64px;display:block}
+.home-credential p {margin:0 0 .15rem;color:var(--ink);font-weight:740}
+.software-section {background:#fffcf4}
+.software-panel {border-block:1px solid #ded4bd;padding:1rem clamp(.85rem,3vw,2rem)}
+.software-motion {display:flex;align-items:center;gap:.45rem;justify-content:end;font-size:.82rem;color:var(--ink)}
+.software-motion-play {display:none}
+#software .software-motion input {width:1rem;height:1rem;margin:0;accent-color:#0d3842}
+.software-logos {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.55rem,2vw,1rem);padding:0;margin:.8rem 0 1rem;list-style:none}
+.software-logos li {min-width:0;display:flex;justify-content:center;align-items:center;gap:.55rem;min-height:5.3rem;padding:.5rem;background:#fff;border:1px solid #e5dcc8;font-weight:720;color:var(--ink)}
+.software-logos img {display:block;object-fit:contain;flex:none}
+.software-logos img[alt="Sage"] {width:70px}
+.software-logos .software-wordmark {width:min(130px,95%);height:auto}
+.software-panel p {margin:0;font-size:.88rem}
+.software-panel .text-link {margin-inline-start:.45em}
+@media (prefers-reduced-motion:no-preference) {
+  .software-logos li {animation:software-drift 8s ease-in-out infinite}
+  .software-logos li:nth-child(2n) {animation-delay:-4s}
+  .software-panel:has(.software-motion:not(.software-motion-play) input:checked) .software-logos li,
+  .software-logos:hover li {animation-play-state:paused}
+}
+@keyframes software-drift {0%,100% {transform:translateX(-5px)} 50% {transform:translateX(5px)}}
+@media (max-width:640px) {.software-logos {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:390px) {.software-logos li {gap:.3rem;font-size:.88rem} .software-logos img[alt=""] {width:27px}}
+@media (prefers-reduced-motion:reduce) {
+  .software-motion:not(.software-motion-play) {display:none}
+  .software-motion-play {display:flex}
+  .software-panel:has(.software-motion-play input:checked) .software-logos li {animation:software-drift 8s ease-in-out infinite}
+  .software-panel:has(.software-motion-play input:checked) .software-logos li:nth-child(2n) {animation-delay:-4s}
+  #sectors .industry-card-icon {transition:none;transform:none!important}
+}
 .industry-story {background:#f5efe1}
 .industry-story-grid {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start;gap:clamp(1.5rem,5vw,5rem)}
 .industry-story .eyebrow,.industry-faq .eyebrow {display:flex;align-items:center;gap:.55rem}
@@ -431,6 +465,23 @@ footer {border-top:1px solid var(--line);background:#fff}
 .company-details h2 {font-size:clamp(1.45rem,2.5vw,2.05rem);margin-bottom:.55rem}
 .company-details .acca-logo {margin:1.5rem 0}
 .acca-logo img {display:block;width:80px;height:auto}
+.resource-jumps {display:flex;flex-wrap:wrap;gap:.75rem 1.4rem;padding-block:1.15rem;border-bottom:1px solid #ded4bd}
+.resource-jumps a {color:var(--ink);font-weight:700;text-underline-offset:.23em}
+.resource-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2vw,1.5rem)}
+.resource-grid article,.resource-checklist {background:#fffcf4;border:1px solid #ded4bd;border-top:3px solid #b19258;padding:clamp(1.1rem,2.35vw,1.85rem)}
+.resource-grid article {display:flex;flex-direction:column;align-items:start}
+.resource-grid article h3 {font-size:clamp(1.35rem,2.1vw,1.85rem);margin:0 0 .6rem}
+.resource-grid article .text-link {margin-top:auto}
+.resource-grid article ul {padding-inline-start:1.15rem;margin:0}
+.resource-grid article li + li {margin-top:.55rem}
+.resource-tool {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(1.5rem,5vw,5rem)}
+.resource-checklist fieldset {padding:0;border:0;margin:0;min-width:0}
+.resource-checklist legend {font-size:1.15rem;font-weight:750;margin-bottom:.5rem}
+.resource-checklist label {display:flex;align-items:start;gap:.75rem;padding-block:.65rem;border-bottom:1px solid #ded4bd;font-weight:500;cursor:pointer}
+.resource-checklist input[type="checkbox"] {flex:none;width:1.12rem;height:1.12rem;margin:.16rem 0 0;accent-color:#0d3842}
+.resource-tool-actions {margin-top:1.1rem}
+.resource-tool-actions p {font-weight:700}
+@media (max-width:740px) {.resource-grid,.resource-tool {grid-template-columns:minmax(0,1fr)}}
 .company-details dl {margin:.85rem 0}
 .company-details dl div {border-top:1px solid #ded4bd;padding:.42rem 0;display:grid;grid-template-columns:minmax(0,9.5rem) 1fr;gap:.5rem}
 .company-details dt {font-weight:700}
