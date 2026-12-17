@@ -219,6 +219,11 @@ footer {border-top:1px solid var(--line);background:#fff}
 .contact-band {background:#0b3742;color:white}
 .contact-band .wrap {display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap;padding-block:1.8rem}
 .contact-band h2 {font-size:clamp(1.95rem,4vw,3rem)}
+.contact-band p {margin:.45rem 0 0;color:#ecf0eb}
+.sector-directory {margin-top:1.8rem}
+.sector-directory .text-link {display:inline-flex;min-height:44px;align-items:center;gap:.7rem}
+.contact-whatsapp {min-height:44px}
+.contact .enquiry[hidden] {display:none}
 .contact-band .primary {background:#e5c38f;color:#122f35}
 .contact-band .primary:hover {background:#f0d4a7}
 .service-index {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.05rem,2.3vw,2rem)}
@@ -405,6 +410,10 @@ footer {border-top:1px solid var(--line);background:#fff}
 @media (max-width:680px) {.industry-story-grid {grid-template-columns:1fr}}
 @media (max-width:500px) {.industry-grid,.industry-related .industry-grid {grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce) {.industry-card-photo img {transition:none}}
+@media (max-width:520px) {
+  .showcase-copy :is(h1,h2) {font-size:clamp(2.3rem,10.8vw,3.15rem);overflow-wrap:break-word}
+  .sector-directory {margin-top:1.2rem}
+}
 #contact .split > div > p + p {margin-top:1rem}
 @media (max-width:880px) {
   .header .nav {flex-wrap:wrap;gap:0;padding-block:.65rem}
