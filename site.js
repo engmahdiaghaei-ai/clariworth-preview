@@ -108,30 +108,40 @@ if (calculator) {
 }
 
 const enquiry = document.getElementById("enquiry");
-const enquiryStatus = document.getElementById("enquiry-status");
-const service = document.getElementById("service");
 if (enquiry) {
   const landing = new URLSearchParams(location.search);
-  const landingService = landing.get("service");
+  const service = document.getElementById("service");
   const auditDetails = document.getElementById("audit-enquiry-details");
   const auditSector = document.getElementById("audit-sector");
+  const message = document.getElementById("message");
+  const whatsapp = document.getElementById("contact-whatsapp");
   const syncAuditDetails = () => {
-    const isAudit = service.value === "Audit & assurance";
+    const isAudit = service.value === "audit";
     auditDetails.hidden = !isAudit;
     auditSector.disabled = !isAudit;
   };
-  const requestedService = landingService === "audit" ? "Audit & assurance"
-    : landingService === "accounts" ? "Accounts & bookkeeping"
-    : landingService === "advisory" ? "Business advisory" : landingService;
+  const requestedService = landing.get("service");
   if (Array.from(service.options).some((option) => option.value === requestedService)) service.value = requestedService;
   const sector = landing.get("sector");
-  if (service.value === "Audit & assurance" && Array.from(auditSector.options).some((option) => option.value === sector)) auditSector.value = sector;
+  if (service.value === "audit" && Array.from(auditSector.options).some((option) => option.value === sector)) auditSector.value = sector;
   syncAuditDetails();
   service.addEventListener("change", syncAuditDetails);
-  enquiry.addEventListener("input", () => { enquiryStatus.textContent = ""; });
+  message.addEventListener("input", () => message.setCustomValidity(""));
   enquiry.addEventListener("submit", (event) => {
     event.preventDefault();
-    enquiryStatus.textContent = "Your sample enquiry is complete. This preview has not sent or saved it.";
+    const note = message.value.trim();
+    if (!note) {
+      message.setCustomValidity("Please tell us briefly what you need.");
+      message.reportValidity();
+      return;
+    }
+    const draft = ["Hello Clariworth,"];
+    if (service.value) draft.push("Service: " + service.selectedOptions[0].textContent);
+    if (!auditSector.disabled && auditSector.value) draft.push("Organisation: " + auditSector.selectedOptions[0].textContent);
+    draft.push("", note);
+    const target = new URL(whatsapp.href);
+    target.searchParams.set("text", draft.join("\n"));
+    location.assign(target.href);
   });
-  enquiry.querySelector("button[type=submit]").disabled = false;
+  enquiry.hidden = false;
 }
