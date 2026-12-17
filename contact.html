@@ -7,8 +7,8 @@
   <meta name="description" content="Contact Clariworth for accountancy, tax and audit enquiries. Find WhatsApp contact details and the registered office in Hazel Grove, Stockport.">
   <title>Contact Clariworth | Clariworth</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="clariworth.css?v=4">
-  <script src="site.js?v=4" defer></script>
+  <link rel="stylesheet" href="clariworth.css?v=6">
+  <script src="site.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,18 +36,17 @@
     <section class="hero interior-hero"><div class="wrap"><p class="eyebrow"><i></i> ENQUIRIES</p><h1>Contact Clariworth<em>.</em></h1><p class="intro">Tell us what you’re working on and when you need a hand.</p></div></section>
     <section id="contact" class="section dark contact">
       <div class="wrap split">
-        <div><p class="eyebrow"><i></i> GET IN TOUCH</p><h2>Tell us what you need.</h2><p>A couple of lines will do. If there’s a deadline, tell us when it is.</p><p><strong>Registered office</strong><br>107a London Road, Hazel Grove, Stockport, SK7 4HH</p><div class="actions"><a class="whatsapp-link" href="https://wa.me/447472212777" aria-label="Chat on WhatsApp"><img class="whatsapp-icon" src="whatsapp.svg" width="18" height="18" alt=""></a></div></div>
-        <form id="enquiry" class="enquiry">
-          <div class="fields"><label>Name<input id="name" autocomplete="name" maxlength="100" required></label><label>Email address<input id="email" type="email" autocomplete="email" maxlength="254" required></label></div>
-          <label>What would you like help with?<select id="service"><option value="">Choose a service (optional)</option><option>Accounts &amp; bookkeeping</option><option>Tax &amp; VAT</option><option>Audit &amp; assurance</option><option>Payroll</option><option>Business advisory</option><option>Cloud accounting</option></select></label>
+        <div><p class="eyebrow"><i></i> GET IN TOUCH</p><h2>Tell us what you need.</h2><p>A couple of lines will do. If there’s a deadline, tell us when it is.</p><div class="actions"><a id="contact-whatsapp" class="button primary contact-whatsapp whatsapp-link" href="https://wa.me/447472212777"><img class="whatsapp-icon" src="whatsapp.svg" width="18" height="18" alt=""> Chat on WhatsApp</a></div><p><strong>Registered office</strong><br>107a London Road, Hazel Grove, Stockport, SK7 4HH</p></div>
+        <form id="enquiry" class="enquiry" aria-labelledby="enquiry-title" aria-describedby="enquiry-note" hidden>
+          <h3 id="enquiry-title">Prepare a WhatsApp message</h3>
+          <label>What would you like help with?<select id="service"><option value="">Choose a service (optional)</option><option value="accounts">Accounts &amp; bookkeeping</option><option value="tax">Tax &amp; VAT</option><option value="audit">Audit preparation</option><option value="payroll">Payroll</option><option value="advisory">Business advisory</option><option value="cloud">Cloud accounting</option></select></label>
           <div id="audit-enquiry-details" hidden>
             <label>Organisation type<select id="audit-sector" disabled><option value="">Choose a sector (optional)</option><option value="company">Company or group</option><option value="charity">Charity or not-for-profit</option><option value="education">Education or academy trust</option><option value="construction">Property or construction</option><option value="manufacturing">Manufacturing or distribution</option><option value="technology">Technology or software</option><option value="retail">Retail or hospitality</option><option value="professional">Professional services</option><option value="housing">Housing or regulated organisation</option><option value="other">Other</option></select></label>
             <p class="fine">If known, include your year end, reporting deadline and who needs the report. Leave financial records for a secure handover.</p>
           </div>
-          <label>A little about your enquiry<textarea id="message" rows="3" maxlength="1000" required></textarea></label>
-          <p class="fine">Preview only. Use sample details; nothing is sent or saved by this site.</p>
-          <button class="button primary" type="submit" disabled>Preview enquiry <span aria-hidden="true">↗</span></button>
-          <p id="enquiry-status" class="fine" role="status"></p>
+          <label>A little about your enquiry<textarea id="message" rows="3" maxlength="500" required></textarea></label>
+          <p id="enquiry-note" class="fine">Keep it brief and leave tax references, bank details and documents out. The next step opens a draft in WhatsApp for you to review and send.</p>
+          <button class="button primary" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
         </form>
       </div>
     </section>
