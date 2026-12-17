@@ -222,6 +222,9 @@ footer {border-top:1px solid var(--line);background:#fff}
 .contact-band p {margin:.45rem 0 0;color:#ecf0eb}
 .sector-directory {margin-top:1.8rem}
 .sector-directory .text-link {display:inline-flex;min-height:44px;align-items:center;gap:.7rem}
+.sector-list {row-gap:1.75rem}
+.sector-list h3 a {text-underline-offset:.22em}
+.sector-list p a {text-underline-offset:.18em}
 .contact-whatsapp {min-height:44px}
 .contact .enquiry[hidden] {display:none}
 .contact-band .primary {background:#e5c38f;color:#122f35}
@@ -426,6 +429,8 @@ footer {border-top:1px solid var(--line);background:#fff}
 .firm-profile {margin-top:clamp(1.75rem,4vw,3.25rem)}
 .company-details {max-width:44rem;border:1px solid #d6c7a8;padding:clamp(1.15rem,3vw,2rem);background:#fffcf4}
 .company-details h2 {font-size:clamp(1.45rem,2.5vw,2.05rem);margin-bottom:.55rem}
+.company-details .acca-logo {margin:1.5rem 0}
+.acca-logo img {display:block;width:80px;height:auto}
 .company-details dl {margin:.85rem 0}
 .company-details dl div {border-top:1px solid #ded4bd;padding:.42rem 0;display:grid;grid-template-columns:minmax(0,9.5rem) 1fr;gap:.5rem}
 .company-details dt {font-weight:700}
