@@ -5,6 +5,8 @@ const menu = document.querySelector(".menu");
 const navigation = document.getElementById("site-nav");
 const serviceNav = document.getElementById("service-navigation");
 const serviceMenus = [...(serviceNav?.querySelectorAll("[data-service-menu]") ?? [])];
+const compactNavigation = matchMedia("(max-width: 880px)");
+const hoverServiceNavigation = matchMedia("(min-width: 781px) and (hover: hover) and (pointer: fine)");
 const hoverMenus = new Set();
 const closeTimers = new Map();
 function cancelServiceClose(item) {
@@ -32,6 +34,7 @@ menu.addEventListener("click", () => {
 navigation.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeMenu();
 });
+compactNavigation.addEventListener("change", closeMenu);
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
   const branch = event.target.closest?.("[data-service-menu][open]");
@@ -53,7 +56,7 @@ document.addEventListener("click", (event) => {
 });
 serviceMenus.forEach((item) => {
   item.addEventListener("pointerenter", (event) => {
-    if (event.pointerType !== "mouse") return;
+    if (event.pointerType !== "mouse" || !hoverServiceNavigation.matches) return;
     cancelServiceClose(item);
     if (item.open) return;
     item.open = true;
