@@ -392,10 +392,48 @@ footer {border-top:1px solid var(--line);background:#fff}
 .industry-card-arrow {position:absolute;right:1.05rem;bottom:1rem;color:#805b22}
 #sectors .industry-card-icon {z-index:1;outline:1px solid #d2a567;outline-offset:3px;transition:transform .3s ease,background-color .3s ease}
 #sectors .industry-card:is(:hover,:focus-visible) .industry-card-icon {transform:translateY(-4px);background:#17515a}
-.home-credential {background:#f5efe1;border-block:1px solid #ded4bd}
-.home-credential-inner {display:flex;align-items:center;gap:clamp(1rem,2.5vw,2rem);padding-block:1.05rem}
-.home-credential img {flex:none;width:64px;height:64px;display:block}
-.home-credential p {margin:0 0 .15rem;color:var(--ink);font-weight:740}
+.home main > .section {padding-block:clamp(2rem,4vw,3.4rem)}
+.home main > .section .section-head {margin-bottom:clamp(1rem,2vw,1.65rem);row-gap:.6rem}
+.home .showcase-slide {min-height:clamp(420px,42vw,590px)}
+.home .showcase-copy {padding-block:2.5rem 5rem}
+.home .service-nav {padding-block:.65rem}
+.home .service-nav-group > summary {min-height:4.6rem;padding-block:.7rem}
+.home .service-catalog {gap:clamp(.65rem,1.4vw,1.15rem)}
+.home .service-catalog article {display:grid;grid-template-columns:clamp(3.7rem,6vw,5.1rem) minmax(0,1fr)}
+.home .service-art {min-height:100%;clip-path:polygon(0 0,100% 0,100% 76%,74% 100%,0 100%)}
+.home .service-art .entry-number {top:.65rem;left:.62rem;font-size:.7rem}
+.home .service-art::after {width:2.75rem;height:2.75rem}
+.home .service-art svg {width:1.9rem;height:1.9rem}
+.home .service-copy {padding:.95rem clamp(.65rem,1.25vw,1.15rem);gap:.3rem}
+.home .service-copy h3 {width:100%;font-size:clamp(1.13rem,1.65vw,1.55rem);line-height:1.14;text-wrap:initial}
+.home .service-copy h3 a {display:flex;justify-content:space-between;align-items:start;gap:.35rem;color:var(--ink);text-decoration:none}
+.home .service-copy h3 a::after {content:"";position:absolute;inset:0;border-radius:inherit}
+.home .service-copy h3 a:focus-visible::after {outline:2px solid #9a712e;outline-offset:2px}
+.home .service-copy h3 a span {flex:none;color:#805b22;font:700 .94rem/1.5 system-ui,sans-serif}
+.home .service-copy p {font-size:.91rem;line-height:1.42;margin:0}
+.home #sectors .industry-card-photo {aspect-ratio:16 / 7}
+.home-insights {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1.1rem 2.4rem;align-items:center}
+.home-insights nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
+.home-insights nav a {display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.7rem .12rem;border-bottom:1px solid #ded4bd;color:var(--ink);font-weight:680;text-decoration:none}
+.home-insights nav a:hover {color:#805b22;text-decoration:underline}
+.home-insights nav a span {color:#805b22}
+.home main > #software {padding-block:clamp(1.5rem,3vw,2.45rem)}
+.home #software .software-logos li {min-height:3.8rem}
+.home .site-footer > .home-credential {padding-top:clamp(1rem,2.5vw,2rem)}
+.home-credential-inner {position:relative;isolation:isolate;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(.65rem,2vw,1.65rem);background:#ede1c9;color:#092e38;padding:1rem clamp(1rem,4vw,3.5rem) 1rem 1rem;clip-path:polygon(0 0,100% 0,100% calc(100% - 1.7rem),calc(100% - 1.7rem) 100%,0 100%)}
+.home-credential-inner::before {content:"";position:absolute;z-index:-1;inset:0 0 auto auto;width:42%;height:100%;background:linear-gradient(130deg,transparent 0 45%,#dcc8a166 45% 46%,transparent 46% 58%,#dcc8a166 58% 59%,transparent 59%)}
+.credential-art {display:grid;place-items:center;padding:.78rem;background:#fffcf4;border:1px solid #a98a57;border-radius:2px 2px 12px 2px}
+.credential-art img {width:64px;height:64px;display:block}
+.home-credential .eyebrow {color:#765625;margin:0 0 .2rem}
+.credential-title {font-family:var(--display);font-size:clamp(1.2rem,2.25vw,1.95rem);line-height:1.12;font-weight:700;margin:0}
+.credential-link {color:#092e38;font-weight:730;text-underline-offset:.2em}
+@media (max-width:600px) {
+  .home-insights {grid-template-columns:1fr}
+  .home-credential-inner {grid-template-columns:auto 1fr;padding-right:1.4rem}
+  .credential-art {grid-row:span 2}
+  .home .showcase-slide {min-height:440px}
+}
+@media (max-width:390px) {.home-insights nav a {font-size:.87rem}}
 .software-section {background:#fffcf4}
 .software-panel {border-block:1px solid #ded4bd;padding:1rem clamp(.85rem,3vw,2rem)}
 .software-motion {display:flex;align-items:center;gap:.45rem;justify-content:end;font-size:.82rem;color:var(--ink)}
