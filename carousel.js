@@ -6,7 +6,7 @@ if (showcase) {
   const dots = [...showcase.querySelectorAll("[data-to]")];
   const slideStatus = showcase.querySelector("[data-slide-status]");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const displayTime = 5000;
+  const displayTime = 6000;
   const transitionTime = 1050;
   let currentSlide = 0;
   let timer;
