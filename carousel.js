@@ -17,7 +17,7 @@ if (showcase) {
   function scheduleSlide() {
     clearTimeout(timer);
     const readingSlide = showcase.querySelector(".showcase-copy :focus-visible");
-    if (!document.hidden && !readingSlide) {
+    if (!document.hidden && !reducedMotion.matches && !readingSlide) {
       timer = setTimeout(() => showSlide(currentSlide + 1), displayTime);
     }
   }
