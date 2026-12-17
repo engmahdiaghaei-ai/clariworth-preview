@@ -3,16 +3,24 @@
 document.documentElement.classList.add("js");
 const menu = document.querySelector(".menu");
 const navigation = document.getElementById("site-nav");
-const directory = navigation.querySelector(".site-directory");
-const branches = [...directory.querySelectorAll(".directory-branch")];
-function closeDirectory() {
-  directory.open = false;
-  branches.forEach((branch) => { branch.open = false; });
+const serviceNav = document.getElementById("service-navigation");
+const serviceMenus = [...(serviceNav?.querySelectorAll("[data-service-menu]") ?? [])];
+const hoverMenus = new Set();
+const closeTimers = new Map();
+function cancelServiceClose(item) {
+  clearTimeout(closeTimers.get(item));
+  closeTimers.delete(item);
+}
+function closeServiceMenu(item) {
+  for (const branch of serviceMenus.filter((branch) => item.contains(branch))) {
+    cancelServiceClose(branch);
+    hoverMenus.delete(branch);
+    branch.open = false;
+  }
 }
 function closeMenu() {
   navigation.classList.remove("is-open");
   menu.setAttribute("aria-expanded", "false");
-  closeDirectory();
 }
 menu.addEventListener("click", () => {
   if (navigation.classList.contains("is-open")) closeMenu();
@@ -26,40 +34,53 @@ navigation.addEventListener("click", (event) => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
-  const branch = branches.find((item) => item.open && item.contains(event.target));
-  if (directory.open && branch) {
-    branch.open = false;
+  const branch = event.target.closest?.("[data-service-menu][open]");
+  if (branch) {
+    closeServiceMenu(branch);
     branch.querySelector("summary").focus();
+    event.preventDefault();
     return;
   }
-  if (directory.open) {
-    closeDirectory();
-    directory.querySelector("summary").focus();
+  if (serviceMenus.some((item) => item.open)) {
+    serviceMenus.forEach(closeServiceMenu);
   } else if (menu.getAttribute("aria-expanded") === "true") {
     closeMenu();
     menu.focus();
   }
 });
 document.addEventListener("click", (event) => {
-  if (directory.open && !directory.contains(event.target)) closeDirectory();
+  if (serviceNav && !serviceNav.contains(event.target)) serviceMenus.forEach(closeServiceMenu);
 });
-directory.addEventListener("toggle", () => {
-  if (!directory.open) branches.forEach((branch) => { branch.open = false; });
-});
-branches.forEach((branch) => {
-  let openedByHover = false;
-  branch.addEventListener("pointerenter", (event) => {
-    if (event.pointerType !== "mouse" || branch.open) return;
-    branch.open = true;
-    openedByHover = true;
+serviceMenus.forEach((item) => {
+  item.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "mouse") return;
+    cancelServiceClose(item);
+    if (item.open) return;
+    item.open = true;
+    hoverMenus.add(item);
   });
-  branch.addEventListener("pointerleave", () => {
-    if (openedByHover && !branch.contains(document.activeElement)) branch.open = false;
-    openedByHover = false;
+  item.addEventListener("pointerleave", () => {
+    if (!hoverMenus.has(item)) return;
+    closeTimers.set(item, setTimeout(() => {
+      closeTimers.delete(item);
+      if (!item.contains(document.activeElement)) closeServiceMenu(item);
+    }, 180));
   });
-  branch.querySelector("summary").addEventListener("click", (event) => {
-    if (openedByHover && event.detail > 0 && branch.open) event.preventDefault();
-    openedByHover = false;
+  item.querySelector("summary").addEventListener("click", (event) => {
+    if (hoverMenus.has(item) && event.detail > 0 && item.open) event.preventDefault();
+    hoverMenus.delete(item);
+    cancelServiceClose(item);
+  });
+  item.addEventListener("toggle", () => {
+    if (!item.open) {
+      closeServiceMenu(item);
+      return;
+    }
+    for (const sibling of item.parentElement.children) {
+      if (sibling !== item && sibling.matches("[data-service-menu][open]") && !sibling.contains(document.activeElement)) {
+        closeServiceMenu(sibling);
+      }
+    }
   });
 });
 
