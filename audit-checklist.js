@@ -5,6 +5,7 @@ const auditStatus = document.getElementById("audit-checklist-status");
 const sectorSelect = document.getElementById("checklist-sector");
 const yearEnd = document.getElementById("checklist-year-end");
 const sectorRecords = document.getElementById("audit-sector-records");
+const download = document.getElementById("audit-checklist-download");
 const sectorChoices = new Map();
 const profiles = {
   charity: [["Restricted funds: movements and balances by fund", true], ["Grant agreements and evidence of eligible expenditure", true], ["Trustee minutes, conflicts register and related-party records"]],
@@ -44,15 +45,15 @@ function updateAuditChecklist() {
   const gathered = records.filter(item => item.checked).length;
   const priorities = records.filter(item => !item.checked && item.hasAttribute("data-priority")).length;
   auditStatus.textContent = `${gathered} of ${records.length} records marked ready. ${priorities} outstanding ${priorities === 1 ? "priority" : "priorities"}.`;
+  updateChecklistDownload(records);
 }
 
 auditChecklist.addEventListener("change", event => {
   if (event.target === sectorSelect) showSectorRecords();
   updateAuditChecklist();
 });
-auditChecklist.addEventListener("submit", event => {
-  event.preventDefault();
-  const records = getRecords();
+auditChecklist.addEventListener("submit", event => event.preventDefault());
+function updateChecklistDownload(records) {
   const section = (title, items) => [title, ...(items.length ? items.map(item => `- ${item.labels[0].textContent.trim()}`) : ["None"]), ""];
   const formattedYearEnd = yearEnd.valueAsDate
     ? new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(yearEnd.valueAsDate)
@@ -68,15 +69,8 @@ auditChecklist.addEventListener("submit", event => {
     ...section("Already gathered", records.filter(item => item.checked)),
     "Use alongside the request list provided by your auditor."
   ].join("\r\n");
-  const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
-  const download = document.createElement("a");
-  download.href = url;
-  download.download = "clariworth-audit-checklist.txt";
-  document.body.append(download);
-  download.click();
-  download.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
+  download.href = "data:text/plain;charset=utf-8," + encodeURIComponent(content);
+}
 
 showSectorRecords();
 updateAuditChecklist();
