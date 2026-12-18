@@ -96,21 +96,23 @@ if (sectorSearch) {
   const searchWords = (value) => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim().split(/ +/).filter(Boolean);
   const sectors = [...document.getElementById("sector-search-list").children].map((item) => ({
     item,
+    searchOnly: item.hasAttribute("data-search-only"),
     words: searchWords(`${item.querySelector("h3").textContent} ${item.querySelector("p").textContent} ${item.dataset.searchAliases ?? ""}`)
   }));
+  const industryCount = sectors.filter((sector) => !sector.searchOnly).length;
   const updateSectors = () => {
     const terms = searchWords(sectorSearch.value);
     let count = 0;
     for (const sector of sectors) {
-      const matches = terms.every((term) => sector.words.some((word) => word.startsWith(term)));
+      const matches = (!sector.searchOnly || terms.length > 0) && terms.every((term) => sector.words.some((word) => word.startsWith(term)));
       sector.item.hidden = !matches;
       if (matches) count++;
     }
     clearSearch.disabled = sectorSearch.value === "";
     emptyMessage.hidden = count !== 0;
     searchStatus.textContent = terms.length
-      ? count === 0 ? "No industries found." : `${count} ${count === 1 ? "industry" : "industries"} found.`
-      : `Showing all ${sectors.length} industries.`;
+      ? count === 0 ? "No guides found." : `${count} ${count === 1 ? "guide" : "guides"} found.`
+      : `Showing all ${industryCount} industries.`;
   };
   sectorSearch.addEventListener("input", updateSectors);
   clearSearch.addEventListener("click", () => {

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Nexus logo</title>
+  <desc id="desc">Nexus wordmark with a data, software and finance symbol.</desc>
+  <g transform="translate(42 60)">
+    <rect width="240" height="240" rx="58" fill="#102A2C"/>
+    <path d="M57 171C78 171 89 139 107 113C124 88 139 70 157 70C178 70 181 101 183 124C185 150 192 171 213 171" fill="none" stroke="#7FE0C3" stroke-width="10" stroke-linecap="round" opacity=".72"/>
+    <rect x="55" y="122" width="28" height="74" rx="14" fill="#C9F45B"/>
+    <rect x="106" y="72" width="28" height="124" rx="14" fill="#C9F45B"/>
+    <rect x="157" y="98" width="28" height="98" rx="14" fill="#C9F45B"/>
+    <circle cx="69" cy="113" r="7" fill="#FF765F"/>
+    <circle cx="120" cy="63" r="7" fill="#FF765F"/>
+    <circle cx="171" cy="89" r="7" fill="#FF765F"/>
+  </g>
+  <g transform="translate(335 0)">
+    <text x="0" y="184" fill="#102A2C" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="116" font-weight="800" letter-spacing="20">NEXUS</text>
+    <rect x="4" y="218" width="72" height="7" rx="3.5" fill="#FF765F"/>
+    <text x="100" y="231" fill="#506264" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="7">SOFTWARE · DATA · FINANCE</text>
+  </g>
+</svg>
