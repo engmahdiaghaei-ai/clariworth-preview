@@ -116,6 +116,7 @@
 .home .service-catalog h3 a span {color:var(--linework)}
 .home .service-copy p {font-size:.93rem;line-height:1.55;margin:0}
 .home #sectors {background:radial-gradient(ellipse at 100% 0,#2b5f77,transparent 62%),#102e42}
+.home #sectors .section-head > p {color:#e2eef2}
 .home .industry-card {border-radius:5px 31px 5px 5px}
 .home .industry-card-photo img {transition:transform .45s,filter .3s}
 .home .industry-card:is(:hover,:focus-within) img {transform:scale(1.035)}
