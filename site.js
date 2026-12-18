@@ -119,6 +119,7 @@ if (sectorSearch) {
     sectorSearch.focus();
   });
   searchControls.hidden = false;
+  sectorSearch.value = (new URLSearchParams(location.search).get("q") || "").slice(0, 100);
   updateSectors();
 }
 
@@ -164,6 +165,8 @@ if (enquiry) {
   if (Array.from(service.options).some((option) => option.value === requestedService)) service.value = requestedService;
   const sector = landing.get("sector");
   if (service.value === "audit" && Array.from(auditSector.options).some((option) => option.value === sector)) auditSector.value = sector;
+  const industry = document.getElementById("enquiry-industry");
+  if (industry) industry.value = (landing.get("industry") || "").trim().slice(0, 100);
   syncAuditDetails();
   service.addEventListener("change", syncAuditDetails);
   message.addEventListener("input", () => message.setCustomValidity(""));
@@ -177,6 +180,7 @@ if (enquiry) {
     }
     const draft = ["Hello Clariworth,"];
     if (service.value) draft.push("Service: " + service.selectedOptions[0].textContent);
+    if (industry?.value.trim()) draft.push("Industry: " + industry.value.trim());
     if (!auditSector.disabled && auditSector.value) draft.push("Organisation: " + auditSector.selectedOptions[0].textContent);
     if (deadline?.valueAsDate) {
       const formatted = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(deadline.valueAsDate);

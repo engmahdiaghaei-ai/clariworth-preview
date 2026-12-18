@@ -9,7 +9,7 @@
   <title>Accountants in Manchester &amp; Stockport | Clariworth</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="clariworth.css?v=16">
-  <link rel="stylesheet" href="preview-two.css?v=6">
+  <link rel="stylesheet" href="preview-two.css?v=7">
   <link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <script src="carousel.js?v=11" defer></script>
   <script src="site.js?v=9" defer></script>
@@ -251,7 +251,11 @@
           <div class="industry-card-copy"><h3>Retail &amp; e-commerce</h3><p>Marketplace payouts, stock and returns</p><span class="industry-card-arrow" aria-hidden="true">↗</span></div>
         </a></li>
       </ul>
-      <div class="sector-directory"><a class="text-link" href="audit-sectors.html#who-we-help">Find your industry <span aria-hidden="true">↗</span></a></div>
+      <form class="sector-search industry-finder" action="audit-sectors.html#who-we-help" method="get">
+        <label for="industry-finder">Find your industry</label>
+        <div class="sector-search-controls"><input id="industry-finder" name="q" type="search" maxlength="100" placeholder="Try dentist, café or taxi" aria-describedby="industry-finder-help"><button class="button primary" type="submit">Find guides</button></div>
+        <p id="industry-finder-help">Find practical guidance by trade or profession, or <a href="audit-sectors.html#who-we-help">browse all industries</a>.</p>
+      </form>
       </div>
     </section>
     <section id="insights" class="section wrap home-insights" aria-labelledby="insights-title">
@@ -259,7 +263,7 @@
         <img src="clariworth-audit-banner.jpg" width="1536" height="1024" alt="" loading="lazy" decoding="async">
         <div><p class="eyebrow"><i></i> FEATURED GUIDE</p><h2 id="insights-title">Preparing for your first audit?</h2><p>How to plan the handover, organise records and keep track of questions.</p><a class="text-link" href="insights.html#first-audit">Read the first audit guide <span aria-hidden="true">↗</span></a></div>
       </article>
-      <nav aria-label="Guides and tools"><a href="insights.html">News &amp; articles <span aria-hidden="true">↗</span></a><a href="resources.html#audit-checklist">Free audit checklist <span aria-hidden="true">↗</span></a><a href="resources.html#useful-links">Official links <span aria-hidden="true">↗</span></a><a id="tools" href="resources.html#vat-calculator">VAT calculator <span aria-hidden="true">↗</span></a></nav>
+      <nav aria-label="Guides and tools"><a href="insights.html">News &amp; articles <span aria-hidden="true">↗</span></a><a href="cash-flow-planner.html">13-week cash flow planner <span aria-hidden="true">↗</span></a><a href="resources.html#audit-checklist">Free audit checklist <span aria-hidden="true">↗</span></a><a href="resources.html#useful-links">Official links <span aria-hidden="true">↗</span></a><a id="tools" href="resources.html#vat-calculator">VAT calculator <span aria-hidden="true">↗</span></a></nav>
     </section>
     <section id="software" class="section software-section" aria-labelledby="software-title">
       <div class="wrap">
