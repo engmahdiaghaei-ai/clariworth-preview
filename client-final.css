@@ -1,0 +1,51 @@
+.utility-inner .utility-phone {
+  color:inherit;
+  white-space:nowrap;
+}
+.utility-inner .utility-enquiry {
+  white-space:nowrap;
+}
+.home .showcase-copy h1 {
+  font-size:clamp(2.35rem,5.6vw,5.65rem);
+  max-width:17ch;
+}
+.footer-accreditation {
+  background:#000;
+  color:#f5f5f5;
+  border-top:1px solid #3e4b50;
+}
+.footer-accreditation-inner {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:start;
+  gap:clamp(1rem,2vw,1.65rem);
+  padding-block:clamp(1.3rem,2.8vw,2.2rem);
+}
+.footer-accreditation-inner img {
+  display:block;
+  width:76px;
+  height:auto;
+}
+.footer-accreditation p {
+  color:inherit;
+  font-size:.875rem;
+  line-height:1.55;
+  margin:0;
+}
+.footer-accreditation p + p {margin-top:.6rem}
+.footer-accreditation a {color:#f4d699;text-decoration:underline;text-underline-offset:.17em}
+.contact #contact-email a,.contact a[href^="tel:"] {color:#f4d699}
+.contact .enquiry .fine {color:#294956}
+.contact .enquiry .fine a {color:#164858}
+#enquiry {scroll-margin-top:1rem}
+@media(max-width:720px) {
+  .utility-inner {column-gap:.65rem}
+  .home .showcase-copy h1 {font-size:clamp(2.35rem,7.8vw,4rem)}
+}
+@media(max-width:520px) {
+  .utility-inner {gap:.25rem .55rem;flex-wrap:wrap}
+  .utility-inner .utility-enquiry {display:inline-flex}
+  .home .utility-inner .utility-news {display:none}
+  .footer-accreditation-inner {grid-template-columns:1fr}
+  .footer-accreditation-inner img {width:64px}
+}

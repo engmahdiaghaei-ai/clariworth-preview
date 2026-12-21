@@ -200,4 +200,5 @@ if (enquiry) {
     location.assign(target.href);
   });
   enquiry.hidden = false;
+  if (location.hash === "#enquiry") enquiry.scrollIntoView();
 }

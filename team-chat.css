@@ -1,0 +1,45 @@
+.team-chat {
+  position: fixed;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  z-index: 30;
+  color: #102f37;
+}
+
+.team-chat[hidden] { display: none; }
+
+.team-chat > summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 48px;
+  padding: .65rem 1rem;
+  border: 1px solid #c6a56b;
+  border-radius: 99px;
+  background: #102f37;
+  color: #fffaf0;
+  box-shadow: 0 4px 18px #102f3733;
+  cursor: pointer;
+  list-style: none;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.team-chat > summary::-webkit-details-marker { display: none; }
+.team-chat > summary:hover { background: #1b4752; }
+.team-chat :focus-visible { outline: 3px solid #b17b35; outline-offset: 3px; }
+
+.team-chat-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: calc(100% + .65rem);
+  width: min(19rem, calc(100vw - 2.5rem));
+  padding: 1rem;
+  border: 1px solid #c6a56b;
+  border-radius: 1rem 1rem .35rem 1rem;
+  background: #fffaf0;
+  box-shadow: 0 8px 24px #102f3733;
+}
+
+.team-chat-panel p { margin: 0 0 .55rem; line-height: 1.5; }
+.team-chat-panel a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; color: #102f37; text-decoration: underline; font-weight: 700; }
