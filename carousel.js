@@ -18,7 +18,7 @@ if (showcase) {
     ["Manufacturing & distribution", "industry-manufacturing.jpg", "manufacturing-audit-manchester.html", "See what your", "stock is costing.", "Connect inventory counts, production costs and dispatch records before year end."],
     ["Technology & software", "industry-technology-software-team.jpg", "technology-audit-manchester.html", "Get your software", "records in order.", "Prepare the records behind subscriptions, development costs and funding."],
     ["Hair & beauty", "industry-salon.jpg", "hair-and-beauty.html", "Know what your", "salon takes home.", "Track appointment takings, product sales and chair rental in one place."],
-    ["Hospitality, leisure & tourism", "industry-hospitality.jpg", "hospitality-accountants-manchester.html", "Keep on top of", "changing takings.", "Compare sales, rota costs and cash flow through busy and quiet periods."],
+    ["Hospitality, leisure & tourism", "industry-hospitality-restaurant.jpg", "hospitality-accountants-manchester.html", "Keep on top of", "changing takings.", "Compare sales, rota costs and cash flow through busy and quiet periods."],
     ["Retail & e-commerce", "industry-ecommerce-fulfilment.jpg", "ecommerce-accountants-manchester.html", "Follow the money", "behind each order.", "Reconcile marketplace payouts, fees and returns and see what is tied up in stock."],
     ["Professional services", "industry-professional-consultancy.jpg", "professional-services-accountants-manchester.html", "See which work", "is paying off.", "Keep project fees, unbilled work and cash collection in view."]
   ];
