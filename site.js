@@ -155,9 +155,30 @@ if (enquiry) {
   const auditDetails = document.getElementById("audit-enquiry-details");
   const auditSector = document.getElementById("audit-sector");
   const message = document.getElementById("message");
+  const enquiryName = document.getElementById("enquiry-name");
+  const replyField = document.getElementById("enquiry-reply-field");
+  const reply = document.getElementById("enquiry-reply");
+  const enquiryStatus = document.getElementById("enquiry-status");
+  const sendButton = enquiry.querySelector('button[value="email"]');
+  const formId = enquiry.dataset.formspreeId?.trim();
+  const endpoint = location.protocol === "https:" && /^[a-z0-9]{8}$/i.test(formId || "")
+    ? `https://formspree.io/f/${formId}`
+    : "";
+  let sending = false;
   const whatsapp = document.getElementById("contact-whatsapp");
   const email = document.querySelector('#contact-email a[href^="mailto:"]');
   const deadline = document.getElementById("enquiry-deadline");
+  if (endpoint) {
+    replyField.hidden = false;
+    reply.disabled = false;
+    sendButton.firstChild.textContent = "Send enquiry ";
+    document.getElementById("enquiry-note").textContent = "Enter your email so we can reply. Please leave out tax references, bank details and documents.";
+  }
+  const setEnquiryStatus = (text) => {
+    enquiryStatus.textContent = text;
+    enquiryStatus.hidden = !text;
+    if (text) enquiryStatus.focus();
+  };
   const syncAuditDetails = () => {
     const isAudit = service.value === "audit";
     auditDetails.hidden = !isAudit;
@@ -172,8 +193,17 @@ if (enquiry) {
   syncAuditDetails();
   service.addEventListener("change", syncAuditDetails);
   message.addEventListener("input", () => message.setCustomValidity(""));
-  enquiry.addEventListener("submit", (event) => {
+  enquiry.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (sending) return;
+    const useWhatsApp = event.submitter?.value === "whatsapp";
+    if (!enquiry.reportValidity()) return;
+    if (endpoint && !useWhatsApp && !reply.value.trim()) {
+      reply.required = true;
+      reply.reportValidity();
+      reply.required = false;
+      return;
+    }
     const note = message.value.trim();
     if (!note) {
       message.setCustomValidity("Please tell us briefly what you need.");
@@ -181,6 +211,7 @@ if (enquiry) {
       return;
     }
     const draft = ["Hello Clariworth,"];
+    if (enquiryName?.value.trim()) draft.push("Name: " + enquiryName.value.trim());
     if (service.value) draft.push("Service: " + service.selectedOptions[0].textContent);
     if (industry?.value.trim()) draft.push("Industry: " + industry.value.trim());
     if (!auditSector.disabled && auditSector.value) draft.push("Organisation: " + auditSector.selectedOptions[0].textContent);
@@ -189,7 +220,33 @@ if (enquiry) {
       draft.push("Deadline: " + formatted);
     }
     draft.push("", note);
-    if (event.submitter?.value === "email" && email) {
+    if (!useWhatsApp && endpoint) {
+      sending = true;
+      sendButton.disabled = true;
+      setEnquiryStatus("Sending your enquiry…");
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new URLSearchParams({
+            email: reply.value.trim(),
+            message: draft.join("\n")
+          }),
+          signal: AbortSignal.timeout(12000)
+        });
+        if (!response.ok) throw new Error("Could not send enquiry");
+        enquiry.reset();
+        syncAuditDetails();
+        setEnquiryStatus("Thank you. We received your enquiry and will reply by email.");
+      } catch {
+        setEnquiryStatus("We couldn't confirm delivery. You can try again, use WhatsApp or email info@clariworth.co.uk directly.");
+      } finally {
+        sending = false;
+        sendButton.disabled = false;
+      }
+      return;
+    }
+    if (!useWhatsApp && email) {
       const subject = service.value ? "ClariWorth enquiry: " + service.selectedOptions[0].textContent : "Enquiry for ClariWorth";
       const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(draft.join("\r\n"))}`;
       location.assign(`${email.href}?${query}`);
