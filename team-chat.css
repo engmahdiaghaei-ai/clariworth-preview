@@ -47,7 +47,6 @@
 .team-chat-panel p { margin: 0 0 .55rem; line-height: 1.5; }
 .team-chat-panel .team-chat-kicker { color: #715422; font-size: .72rem; font-weight: 750; letter-spacing: .14em; }
 .team-chat-panel .team-chat-heading { font-size: 1.3rem; line-height: 1.2; }
-.team-chat-panel .team-chat-options { margin: .7rem 0 .1rem; font-size: .85rem; }
 .team-chat-start {
   display: flex;
   width: 100%;
@@ -68,8 +67,6 @@
 .team-chat-start:disabled { background: #45616a; cursor: default; }
 .team-chat-panel .team-chat-status { margin: .45rem 0; font-size: .85rem; }
 .team-chat-status:empty { display: none; }
-.team-chat-panel a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; color: #102f37; text-decoration: underline; font-weight: 700; }
-.team-chat-lines { display: grid; }
 .team-chat-panel .team-chat-note { margin: .5rem 0 0; font-size: .85rem; }
 .contact-lines { display: grid; gap: .35rem; margin: 1rem 0; }
 .contact-lines > div { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; }
