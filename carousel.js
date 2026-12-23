@@ -10,6 +10,7 @@ if (showcase) {
   let currentSlide = 0;
   let timer;
   let transitionTimer;
+  let slideRequest = 0;
   const sectors = [
     ["Company & group audit", "clariworth-audit-banner.jpg", "statutory-audit-manchester.html", "Ready for the", "year-end audit?", "Map out the group reporting, deadlines and records your audit team will need."],
     ["Charities & not-for-profits", "industry-charity.jpg", "charity-audit-manchester.html", "Keep track of", "restricted funds.", "Bring together grant records, spending and the reports your trustees need."],
@@ -22,24 +23,33 @@ if (showcase) {
     ["Retail & e-commerce", "industry-ecommerce-fulfilment.jpg", "ecommerce-accountants-manchester.html", "Follow the money", "behind each order.", "Reconcile marketplace payouts, fees and returns and see what is tied up in stock."],
     ["Professional services", "industry-professional-consultancy.jpg", "professional-services-accountants-manchester.html", "See which work", "is paying off.", "Keep project fees, unbilled work and cash collection in view."]
   ];
-  slides.forEach((slide, slideIndex) => {
-    const choice = slideIndex + Math.floor(Math.random() * (sectors.length - slideIndex));
-    [sectors[slideIndex], sectors[choice]] = [sectors[choice], sectors[slideIndex]];
-    const [sector, image, href, heading, emphasis, description] = sectors[slideIndex];
-    slide.querySelector(".showcase-photo").src = image;
+  function applySector(slide, photo, sectorDetails, slideIndex) {
+    const [sector, , href, heading, emphasis, description] = sectorDetails;
+    slide.querySelector(".showcase-photo").replaceWith(photo);
     slide.querySelector(".intro").textContent = description;
     const link = slide.querySelector(".button");
     link.setAttribute("href", href);
     link.replaceChildren(document.createTextNode(`Explore ${sector.toLowerCase()} `), link.querySelector("span"));
-    if (slideIndex > 0) {
-      const eyebrow = slide.querySelector(".eyebrow");
-      eyebrow.replaceChildren(eyebrow.querySelector("i"), document.createTextNode(` ${sector.toUpperCase()}`));
-      const title = slide.querySelector("h2");
-      const highlight = title.querySelector("em");
-      highlight.textContent = emphasis;
-      title.replaceChildren(document.createTextNode(heading), document.createElement("br"), highlight);
-    }
+    const eyebrow = slide.querySelector(".eyebrow");
+    eyebrow.replaceChildren(eyebrow.querySelector("i"), document.createTextNode(` ${sector.toUpperCase()}`));
+    const title = slide.querySelector("h2");
+    const highlight = title.querySelector("em");
+    highlight.textContent = emphasis;
+    title.replaceChildren(document.createTextNode(heading), document.createElement("br"), highlight);
     dots[slideIndex].setAttribute("aria-label", sector);
+  }
+
+  const readyImages = slides.map((slide, slideIndex) => {
+    const original = slide.querySelector(".showcase-photo");
+    if (slideIndex === 0) return original.decode().then(() => true, () => false);
+    const choice = Math.floor(Math.random() * sectors.length);
+    const sectorDetails = sectors.splice(choice, 1)[0];
+    const photo = original.cloneNode(false);
+    photo.src = sectorDetails[1];
+    return photo.decode().then(() => {
+      applySector(slide, photo, sectorDetails, slideIndex);
+      return true;
+    }, () => original.decode().then(() => true, () => false));
   });
   showcase.style.setProperty("--showcase-transition", `${transitionTime}ms`);
   showcase.style.setProperty("--showcase-dwell", `${displayTime}ms`);
@@ -62,9 +72,24 @@ if (showcase) {
     });
   }
 
-  function showSlide(index, announce = false) {
+  async function showSlide(index, announce = false) {
+    const request = ++slideRequest;
+    clearTimeout(timer);
     const next = (index + slides.length) % slides.length;
     if (next !== currentSlide) {
+      const available = await readyImages[next];
+      if (request !== slideRequest) return;
+      if (!available || (!announce && document.hidden)) {
+        if (!available && !announce) {
+          const following = (next + 1) % slides.length;
+          if (following !== currentSlide) {
+            void showSlide(following);
+            return;
+          }
+        }
+        scheduleSlide();
+        return;
+      }
       settleSlides();
       const outgoing = slides[currentSlide];
       dots[currentSlide].removeAttribute("aria-current");
