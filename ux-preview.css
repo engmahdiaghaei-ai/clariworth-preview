@@ -1,0 +1,17 @@
+.home .preview-quick-title a {
+  color: #145463;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-align: end;
+}
+.home .industry-finder.ux-industry-finder:not([hidden]) {
+  margin: 0 0 clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1rem, 2vw, 1.4rem);
+  color: #102b3d;
+}
+.ux-industry-finder .sector-search-controls > input {
+  min-width: 0;
+  scroll-margin-top: 7rem;
+}
+.home #sectors .section-head > p { color: #e2eeeb; }
+.home .service-art .entry-number { opacity: 1; }
