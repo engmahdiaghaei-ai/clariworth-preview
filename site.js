@@ -165,7 +165,12 @@ if (enquiry) {
     ? `https://formspree.io/f/${formId}`
     : "";
   let sending = false;
-  const whatsapp = document.getElementById("contact-whatsapp");
+  const primaryWhatsApp = document.getElementById("contact-whatsapp");
+  const whatsappLinks = {
+    "whatsapp": primaryWhatsApp,
+    "whatsapp-one": primaryWhatsApp,
+    "whatsapp-two": document.getElementById("contact-whatsapp-two")
+  };
   const email = document.querySelector('#contact-email a[href^="mailto:"]');
   const deadline = document.getElementById("enquiry-deadline");
   if (endpoint) {
@@ -196,7 +201,9 @@ if (enquiry) {
   enquiry.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (sending) return;
-    const useWhatsApp = event.submitter?.value === "whatsapp";
+    const channel = event.submitter?.value;
+    const whatsapp = Object.hasOwn(whatsappLinks, channel) ? whatsappLinks[channel] : null;
+    const useWhatsApp = Boolean(whatsapp);
     if (!enquiry.reportValidity()) return;
     if (endpoint && !useWhatsApp && !reply.value.trim()) {
       reply.required = true;
@@ -252,6 +259,7 @@ if (enquiry) {
       location.assign(`${email.href}?${query}`);
       return;
     }
+    if (!whatsapp) return;
     const target = new URL(whatsapp.href);
     target.searchParams.set("text", draft.join("\n"));
     location.assign(target.href);
