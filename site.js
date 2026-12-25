@@ -267,3 +267,101 @@ if (enquiry) {
   enquiry.hidden = false;
   if (location.hash === "#enquiry") enquiry.scrollIntoView();
 }
+;
+(() => {
+  'use strict';
+  if (location.protocol !== 'https:' || location.hostname !== 'clariworth.co.uk') return;
+  const preferenceKey = 'clariworth.analytics.v1';
+  const measurementId = 'G-PMNXWNVF2W';
+  let started = false;
+  let preference;
+  try {
+    const saved = JSON.parse(localStorage.getItem(preferenceKey));
+    if (saved?.expires > Date.now()) preference = saved.choice;
+  } catch {}
+
+  function startAnalytics() {
+    if (started) return;
+    started = true;
+    const queue = window.dataLayer = window.dataLayer || [];
+    function tag() { queue.push(arguments); }
+    tag('js', new Date());
+    tag('config', measurementId, {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_expires: 15552000,
+      cookie_update: false
+    });
+    tag('event', 'page_view', {
+      send_to: measurementId,
+      page_location: location.origin + location.pathname,
+      page_title: document.title,
+      page_referrer: '',
+    });
+    const loader = document.createElement('script');
+    loader.async = true;
+    loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+    loader.referrerPolicy = 'no-referrer';
+    document.head.append(loader);
+  }
+
+  const footer = document.querySelector('footer');
+  const mount = document.createElement('div');
+  mount.className = 'cw-analytics-preferences';
+  const panel = document.createElement('section');
+  panel.setAttribute('aria-label','Analytics preferences');
+  panel.innerHTML = '<h2>Website analytics</h2><p>With your permission, we use Google Analytics to see which pages people visit and improve the site. You can change your choice anytime. <a href="/privacy.html#analytics">Privacy notice</a></p>';
+  panel.style.cssText = 'position:fixed;inset:auto auto max(1rem,env(safe-area-inset-bottom)) 1rem;width:min(24rem,calc(100vw - 2rem));max-height:75vh;overflow:auto;box-sizing:border-box;padding:1rem 1.125rem;border:1px solid #b5c7c8;border-radius:1rem;background:#fffdf6;color:#102f3b;box-shadow:0 12px 38px #0f2c3a38;z-index:2147483000';
+  panel.querySelector('h2').style.cssText = 'margin:0 0 .4rem;font-size:1.1rem;color:inherit';
+  panel.querySelector('p').style.cssText = 'margin:0 0 .8rem;font-size:.89rem;line-height:1.5;color:inherit';
+  panel.querySelector('a').style.cssText = 'color:inherit;text-decoration:underline';
+  const settings = makeButton('Analytics preferences');
+  settings.setAttribute('aria-expanded','false');
+  settings.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    settings.setAttribute('aria-expanded',String(!panel.hidden));
+    if (!panel.hidden) decline.focus();
+  });
+  const decline = makeButton('Decline analytics');
+  const accept = makeButton('Allow analytics');
+  decline.addEventListener('click', () => save('declined'));
+  accept.addEventListener('click', () => save('allowed'));
+  const actions = document.createElement('div');
+  actions.style.cssText = 'display:flex;flex-wrap:wrap;gap:.5rem';
+  for (const button of [decline, accept]) button.style.cssText = 'flex:1 1 auto;min-height:44px;padding:.45rem .75rem;border:1px solid #174550;border-radius:.5rem;background:#f5f8f6;color:#13353e;font:inherit;font-weight:600;cursor:pointer';
+  settings.style.cssText = 'margin:.5rem 1rem 1rem;padding:.5rem .75rem;min-height:44px;color:#fff;background:#153742;border:1px solid #b1c1bd;border-radius:.5rem;font:inherit;font-size:.875rem;cursor:pointer';
+  actions.append(decline, accept);
+  panel.append(actions);
+  panel.hidden = preference === 'allowed' || preference === 'declined';
+  settings.setAttribute('aria-expanded',String(!panel.hidden));
+  mount.append(settings,panel);
+  (footer || document.body).append(mount);
+  if (preference === 'allowed') startAnalytics();
+
+  function makeButton(text) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = text;
+    return button;
+  }
+
+  function save(choice) {
+    try { localStorage.setItem(preferenceKey, JSON.stringify({choice, expires:Date.now()+15552000000})); } catch {}
+    panel.hidden = true;
+    settings.setAttribute('aria-expanded','false');
+    settings.focus();
+    if (choice === 'allowed') {
+      startAnalytics();
+    } else {
+      window['ga-disable-' + measurementId] = true;
+      for (const cookie of document.cookie.split(';')) {
+        const name = cookie.split('=')[0].trim();
+        if (!/^_ga(?:_[A-Z0-9]+)?$/.test(name)) continue;
+        document.cookie = name + '=; Max-Age=0; Path=/; Secure; SameSite=Lax';
+        document.cookie = name + '=; Max-Age=0; Path=/; Domain=clariworth.co.uk; Secure; SameSite=Lax';
+      }
+      if (started) location.reload();
+    }
+  }
+})();
