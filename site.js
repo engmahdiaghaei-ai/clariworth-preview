@@ -21,17 +21,17 @@ function closeServiceMenu(item) {
   }
 }
 function closeMenu() {
-  navigation.classList.remove("is-open");
-  menu.setAttribute("aria-expanded", "false");
+  navigation?.classList.remove("is-open");
+  menu?.setAttribute("aria-expanded", "false");
 }
-menu.addEventListener("click", () => {
+if (navigation) menu?.addEventListener("click", () => {
   if (navigation.classList.contains("is-open")) closeMenu();
   else {
     navigation.classList.add("is-open");
     menu.setAttribute("aria-expanded", "true");
   }
 });
-navigation.addEventListener("click", (event) => {
+navigation?.addEventListener("click", (event) => {
   if (event.target.closest("a")) closeMenu();
 });
 compactNavigation.addEventListener("change", closeMenu);
@@ -46,7 +46,7 @@ document.addEventListener("keydown", (event) => {
   }
   if (serviceMenus.some((item) => item.open)) {
     serviceMenus.forEach(closeServiceMenu);
-  } else if (menu.getAttribute("aria-expanded") === "true") {
+  } else if (menu?.getAttribute("aria-expanded") === "true") {
     closeMenu();
     menu.focus();
   }
