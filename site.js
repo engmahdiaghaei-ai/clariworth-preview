@@ -245,6 +245,7 @@ if (enquiry) {
         enquiry.reset();
         syncAuditDetails();
         setEnquiryStatus("Thank you. We received your enquiry and will reply by email.");
+        document.dispatchEvent(new Event("clariworth:enquiry-accepted"));
       } catch {
         setEnquiryStatus("We couldn't confirm delivery. You can try again, use WhatsApp or email info@clariworth.co.uk directly.");
       } finally {
@@ -262,6 +263,7 @@ if (enquiry) {
     if (!whatsapp) return;
     const target = new URL(whatsapp.href);
     target.searchParams.set("text", draft.join("\n"));
+    document.dispatchEvent(new Event("clariworth:whatsapp-handoff"));
     location.assign(target.href);
   });
   enquiry.hidden = false;
@@ -275,6 +277,29 @@ if (enquiry) {
   const measurementId = 'G-PMNXWNVF2W';
   let started = false;
   let preference;
+  function tag() {
+    window.dataLayer.push(arguments);
+  }
+
+  function trackContact(name) {
+    if (!started || preference !== 'allowed' || window['ga-disable-' + measurementId]) return;
+    tag('event', name, {
+      send_to: measurementId,
+      page_location: location.origin + location.pathname,
+      page_title: document.title,
+      page_referrer: '',
+    });
+  }
+
+  document.addEventListener('clariworth:enquiry-accepted', () => trackContact('generate_lead'));
+  document.addEventListener('clariworth:whatsapp-handoff', () => trackContact('whatsapp_click'));
+  document.addEventListener('click', event => {
+    const link = event.target.closest?.('a[href]');
+    if (!link || event.defaultPrevented) return;
+    const target = new URL(link.href);
+    if (target.protocol === 'tel:') trackContact('phone_click');
+    else if (target.protocol === 'https:' && target.hostname === 'wa.me') trackContact('whatsapp_click');
+  });
   try {
     const saved = JSON.parse(localStorage.getItem(preferenceKey));
     if (saved?.expires > Date.now()) preference = saved.choice;
@@ -283,8 +308,7 @@ if (enquiry) {
   function startAnalytics() {
     if (started) return;
     started = true;
-    const queue = window.dataLayer = window.dataLayer || [];
-    function tag() { queue.push(arguments); }
+    window.dataLayer = window.dataLayer || [];
     tag('js', new Date());
     tag('config', measurementId, {
       send_page_view: false,
@@ -347,6 +371,7 @@ if (enquiry) {
   }
 
   function save(choice) {
+    preference = choice;
     try { localStorage.setItem(preferenceKey, JSON.stringify({choice, expires:Date.now()+15552000000})); } catch {}
     panel.hidden = true;
     settings.setAttribute('aria-expanded','false');
