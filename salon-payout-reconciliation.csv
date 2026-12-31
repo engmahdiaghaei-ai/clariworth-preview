@@ -1,0 +1,2 @@
+Provider,Payout reference,Expected bank date,Actual bank date,Gross card payments GBP,Refunds deducted GBP,Fees deducted GBP,Other signed adjustments GBP,Expected payout GBP,Bank deposit GBP,Difference GBP,Notes
+Example provider,EXAMPLE-001,2027-01-08,2027-01-08,240.00,20.00,5.00,0.00,215.00,215.00,0.00,Delete this example row before use
